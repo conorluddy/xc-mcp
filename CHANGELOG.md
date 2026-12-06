@@ -3,6 +3,13 @@
 All notable changes to XC-MCP are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [5.3.0]
+
+### Added
+
+- `battery` reports the host Mac's charge. Build and test calls, including
+  `workflow-build-and-run` and `workflow-fresh-install`, append one notice when charge is below 50%.
+
 ## [5.2.0]
 
 ### Fixed

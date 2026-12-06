@@ -2,6 +2,7 @@ import { SIMCTL_DUO_DOCS } from './simctl/duo.js';
 import { APP_STATE_CAPTURE_DOCS } from './workflows/app-state-capture.js';
 import { IDB_SEMANTIC_ACTION_DOCS } from './idb/semantic-action.js';
 import { IDB_LIBRARY_DOCS } from './idb/library.js';
+import { BATTERY_DOCS } from './system/battery.js';
 /**
  * Central registry of all tool documentation.
  *
@@ -525,6 +526,7 @@ export const TOOL_CATEGORIES: Record<string, string[]> = {
     'persistence-enable',
     'persistence-disable',
     'persistence-status',
+    'battery',
     'rtfm',
     'screenshot-save',
   ],
@@ -683,7 +685,8 @@ export const TOOL_DOCS: Record<string, string> = {
 
   // Cache tools (non-consolidated)
 
-  // Documentation tool
+  // System tools
+  battery: BATTERY_DOCS,
   rtfm: RTFM_DOCS,
 
   // Workflow tools (v3.0.0)

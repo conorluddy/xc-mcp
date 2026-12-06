@@ -7,6 +7,7 @@ import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { validateXcodeInstallation } from '../utils/validation.js';
 import { getDescription } from './types.js';
+import { appendLowBatteryNotice } from '../tools/system/battery.js';
 import {
   workflowTapElementTool,
   WORKFLOW_TAP_ELEMENT_DOCS,
@@ -112,7 +113,7 @@ export function registerWorkflowTools(server: McpServer): void {
     async args => {
       try {
         await validateXcodeInstallation();
-        return await workflowFreshInstallTool(args);
+        return await appendLowBatteryNotice(await workflowFreshInstallTool(args));
       } catch (error) {
         if (error instanceof McpError) throw error;
         throw new McpError(
@@ -154,7 +155,7 @@ export function registerWorkflowTools(server: McpServer): void {
     async args => {
       try {
         await validateXcodeInstallation();
-        return await buildAndRunTool(args);
+        return await appendLowBatteryNotice(await buildAndRunTool(args));
       } catch (error) {
         if (error instanceof McpError) throw error;
         throw new McpError(

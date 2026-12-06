@@ -7,7 +7,7 @@
 
 **An MCP server that lets AI agents build, run and drive iOS apps — without drowning in Xcode's output.**
 
-XC-MCP wraps `xcodebuild`, `simctl` and `idb` as 81 tools. Its job is not just to expose those
+XC-MCP wraps `xcodebuild`, `simctl` and `idb` as 82 tools. Its job is not just to expose those
 commands but to make their output fit in a model's context: summaries first, full detail on demand,
 and the accessibility tree instead of screenshots wherever the app allows it.
 
@@ -211,7 +211,7 @@ validated `structuredContent`.
 
 ## Tools
 
-**81 tools.** [TOOL_SIGNATURES.md](./TOOL_SIGNATURES.md) indexes every tool with its annotations;
+**82 tools.** [TOOL_SIGNATURES.md](./TOOL_SIGNATURES.md) indexes every tool with its annotations;
 parameters come from the server itself via `rtfm({ toolName: "..." })`.
 
 | Area | Tools |
@@ -226,6 +226,11 @@ parameters come from the server itself via `rtfm({ toolName: "..." })`.
 | **Capture & analysis** | `screenshot`, `simctl-io`, `visual-diff`, `localization-audit`, `xcode-model-inspect` |
 | **Workflows** | `workflow-build-and-run`, `workflow-fresh-install`, `workflow-tap-element`, `test-record-step`, `test-record-report`, `app-state-capture` |
 | **Cache & docs** | `cache-get-stats`, `-get-config`, `-set-config`, `-clear`, `persistence-enable`, `-disable`, `-status`, `rtfm` |
+| **Host battery** | `battery` |
+
+Call `battery` to read the host Mac's charge as a number from 0 to 1. When charge is below 50%,
+`xcodebuild-build`, `xcodebuild-test`, `workflow-build-and-run` and `workflow-fresh-install` append a
+notice such as `Battery 42%` to the result. The notice applies on AC and battery power.
 
 ---
 
@@ -234,7 +239,7 @@ parameters come from the server itself via `rtfm({ toolName: "..." })`.
 | Flag | Effect |
 |---|---|
 | `--mini`, `-m` | One-line tool descriptions; `rtfm` supplies the detail |
-| `--build-only`, `-b` | Registers 18 build-focused tools instead of 81 |
+| `--build-only`, `-b` | Registers 19 build-focused tools instead of 82 |
 
 Flags combine: `["-y", "xc-mcp", "--mini", "--build-only"]` — the same `args` array works in Claude Desktop and Codex's `config.toml`. Both matter mainly for clients that
 load every tool description upfront; see the history below.

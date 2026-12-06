@@ -4,8 +4,25 @@ import { z } from 'zod';
 import { getDescription } from './types.js';
 import { getToolDocsTool } from '../tools/get-tool-docs.js';
 import { RTFM_DOCS, RTFM_DOCS_MINI } from '../tools/docs-registry.js';
+import { batteryTool, BATTERY_DOCS, BATTERY_DOCS_MINI } from '../tools/system/battery.js';
 
 export function registerSystemTools(server: McpServer): void {
+  server.registerTool(
+    'battery',
+    {
+      title: 'Host Mac Battery Charge',
+      description: getDescription(BATTERY_DOCS, BATTERY_DOCS_MINI),
+      outputSchema: { level: z.number().min(0).max(1) },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    batteryTool
+  );
+
   // rtfm - Documentation tool
   server.registerTool(
     'rtfm',
