@@ -1,6 +1,6 @@
 {
   "name": "xc-mcp",
-  "version": "5.2.0",
+  "version": "5.3.0",
   "description": "MCP server that wraps Xcode command-line tools for iOS/macOS development workflows",
   "author": "Conor Luddy",
   "license": "MIT",
@@ -49,7 +49,8 @@
     "docs/simulator-skill-parity.md",
     "TOOL_SIGNATURES.md",
     "CHANGELOG.md",
-    "native/duo.m"
+    "native/duo.m",
+    "scripts/battery.sh"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

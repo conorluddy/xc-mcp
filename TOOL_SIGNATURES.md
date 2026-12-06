@@ -1,6 +1,6 @@
 # XC-MCP Tool Reference
 
-**81 tools**, generated from `src/registry/*.ts` for XC-MCP v5.1.0.
+**82 tools**, indexed from `src/registry/*.ts`.
 
 This file is an index: tool name, what it does, and its MCP annotations. **Parameter schemas live in the
 server itself** — call `rtfm({ toolName: "xcodebuild-build" })` (or `rtfm({ categoryName: "build" })`)
@@ -159,21 +159,25 @@ Cache inspection, configuration, and on-disk persistence across restarts.
 | `persistence-disable` | Disable Disk Persistence |  |  |  |
 | `persistence-status` | Persistence Status | ✓ |  |  |
 
-## System (1)
+## System (2)
 
-Documentation access.
+Host Mac battery charge and documentation access.
 
 | Tool | Title | Read-only | Destructive | Structured |
 |---|---|---|---|---|
+| `battery` | Host Mac Battery Charge | ✓ |  | ✓ |
 | `rtfm` | Read The Manual (Tool Docs) | ✓ |  |  |
+
+`xcodebuild-build`, `xcodebuild-test`, `workflow-build-and-run` and `workflow-fresh-install` append a
+battery notice after the call completes if the host Mac's charge is available and below 50%.
 
 ## Startup modes
 
 | Flag | Tools registered | Use for |
 |---|---|---|
-| _(none)_ | 77 | Full functionality |
-| `--build-only` / `-b` | 18 (xcodebuild, `simctl-list`, cache/persistence, `rtfm`) | Build-focused workflows without UI automation |
-| `--mini` / `-m` | 77, with one-line descriptions | Clients that load all descriptions upfront; use `rtfm` for detail |
+| _(none)_ | 82 | Full functionality |
+| `--build-only` / `-b` | 19 (xcodebuild, `simctl-list`, cache/persistence, `battery`, `rtfm`) | Build-focused workflows without UI automation |
+| `--mini` / `-m` | 82, with one-line descriptions | Clients that load all descriptions upfront; use `rtfm` for detail |
 
 `--mini` and `--build-only` combine.
 

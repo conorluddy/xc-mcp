@@ -1,5 +1,15 @@
 import { buildAndRunTool } from '../../../src/tools/workflows/build-and-run.js';
 import { McpError } from '@modelcontextprotocol/sdk/types.js';
+import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { registerWorkflowTools } from '../../../src/registry/workflows.js';
+import { probeBattery } from '../../../src/utils/battery-probe.js';
+
+jest.mock('../../../src/utils/battery-probe.js', () => ({ probeBattery: jest.fn() }));
+jest.mock('../../../src/utils/validation.js', () => ({
+  ...jest.requireActual<object>('../../../src/utils/validation.js'),
+  validateXcodeInstallation: jest.fn().mockResolvedValue(undefined),
+}));
 
 // Mock all the tools used in the workflow
 jest.mock('../../../src/tools/xcodebuild/build.js', () => ({
@@ -102,6 +112,33 @@ describe('buildAndRunTool', () => {
   });
 
   describe('successful workflow execution', () => {
+    it('adds one battery notice after completing a workflow with a nested build', async () => {
+      const handlers = new Map<string, (args: object) => Promise<CallToolResult>>();
+      const server = {
+        registerTool(
+          name: string,
+          _config: unknown,
+          handler: (args: object) => Promise<CallToolResult>
+        ) {
+          handlers.set(name, handler);
+        },
+      } as unknown as McpServer;
+      registerWorkflowTools(server);
+      jest.mocked(probeBattery).mockResolvedValueOnce({ code: 0, stdout: '0.42', stderr: '' });
+
+      const result = await handlers.get('workflow-build-and-run')!({
+        projectPath: validProjectPath,
+        scheme: validScheme,
+      });
+
+      const { xcodebuildBuildTool } = await import('../../../src/tools/xcodebuild/build.js');
+      expect(xcodebuildBuildTool).toHaveBeenCalledTimes(1);
+      expect(probeBattery).toHaveBeenCalledTimes(1);
+      expect(result.isError).toBe(false);
+      expect(result.content).toHaveLength(2);
+      expect(result.content.at(-1)).toEqual({ type: 'text', text: 'Battery 42%' });
+    });
+
     it('should complete full build-and-run workflow', async () => {
       const result = await buildAndRunTool({
         projectPath: validProjectPath,

@@ -3,6 +3,7 @@ import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { validateXcodeInstallation } from '../utils/validation.js';
 import { getDescription } from './types.js';
+import { appendLowBatteryNotice } from '../tools/system/battery.js';
 import {
   xcodebuildVersionTool,
   XCODEBUILD_VERSION_DOCS,
@@ -141,7 +142,7 @@ export function registerXcodebuildTools(server: McpServer): void {
     async args => {
       try {
         await validateXcodeInstallation();
-        return await xcodebuildBuildTool(args);
+        return await appendLowBatteryNotice(await xcodebuildBuildTool(args));
       } catch (error) {
         if (error instanceof McpError) throw error;
         throw new McpError(
@@ -223,7 +224,7 @@ export function registerXcodebuildTools(server: McpServer): void {
     async args => {
       try {
         await validateXcodeInstallation();
-        return await xcodebuildTestTool(args);
+        return await appendLowBatteryNotice(await xcodebuildTestTool(args));
       } catch (error) {
         if (error instanceof McpError) throw error;
         throw new McpError(
